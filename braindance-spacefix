@@ -62,10 +62,10 @@ TAG_TOTAL = "/*bd-spacefix:total*/"
 
 # exact shapes emitted by the app's bundler (names are minified, arg may differ)
 RE_AVAIL = re.compile(
-    r'async function (\w+)\((\w+)\)\{return await F\("get_available_disk_space",\{[^}]*\}\)\}'
+    r'async function (\w+)\((\w+)\)\{return await \w+\("get_available_disk_space",\{[^}]*\}\)\}'
 )
 RE_TOTAL = re.compile(
-    r'async function (\w+)\((\w+)\)\{return await F\("get_total_disk_space",\{[^}]*\}\)\}'
+    r'async function (\w+)\((\w+)\)\{return await \w+\("get_total_disk_space",\{[^}]*\}\)\}'
 )
 RE_PATCHED_AVAIL = re.compile(r'\{return \d+' + re.escape(TAG_AVAIL) + r'\}')
 RE_PATCHED_TOTAL = re.compile(r'\{return \d+' + re.escape(TAG_TOTAL) + r'\}')
